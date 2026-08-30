@@ -1,0 +1,7 @@
+[ ] Which-key descriptions for lsp keymaps
+[ ] Which-key descriptions for buffer keymaps
+[ ] Which-key descriptions for window keymaps
+[X] grep, telescope, lazygit
+[X] ts lsp server
+[ ] js lsp server
+[ ] lua-line

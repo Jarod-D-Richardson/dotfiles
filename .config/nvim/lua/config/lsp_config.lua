@@ -1,18 +1,10 @@
 -- LSP keymaps
 vim.api.nvim_create_autocmd("LspAttach", {
 	group = vim.api.nvim_create_augroup("UserLspConfig", { clear = true }),
-	callback = function(event)
-		vim.keymap.set('n', 'gd', vim.lsp.buf.definition)
-		vim.keymap.set('n', 'gD', vim.lsp.buf.declaration)
-		vim.keymap.set('n', 'gi', vim.lsp.buf.implementation)
-		vim.keymap.set('n', 'go', vim.lsp.buf.type_definition)
-		-- vim.keymap.set('n', 'gr', vim.lsp.buf.references)
-
+	callback = function(_)
 		vim.keymap.set('n', 'K', vim.lsp.buf.hover)
-
 		vim.keymap.set('n', '<leader>rn', vim.lsp.buf.rename)
 		vim.keymap.set('n', '<leader>ca', vim.lsp.buf.code_action)
-
 		vim.keymap.set('n', '<leader>cf', function()
 			vim.lsp.buf.format({ async = true })
 		end)
@@ -133,6 +125,7 @@ require("blink.cmp").setup({
 vim.lsp.enable({
 	"luals",
 	"rust-analyzer",
+	"ts_ls",
 })
 
 

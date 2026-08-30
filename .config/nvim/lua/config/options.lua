@@ -20,7 +20,9 @@ vim.o.foldlevelstart = 99
 vim.o.jumpoptions = 'view'
 vim.o.timeoutlen = 1000
 vim.o.updatetime = 200
+vim.o.clipboard = "unnamedplus"
 
+local border = "solid" -- "single", "double", "rounded", "solid", "shadow"
 
 vim.diagnostic.config({
 	signs = {
@@ -36,5 +38,17 @@ vim.diagnostic.config({
 		prefix = "●",
 		spacing = 4,
 	},
-	update_in_insert = false;
+	update_in_insert = false,
+	float = {
+		border = border
+	},
 })
+
+
+local orig_open_floating_preview = vim.lsp.util.open_floating_preview
+function vim.lsp.util.open_floating_preview(contents, syntax, opts, ...)
+  opts = opts or {}
+  opts.border = opts.border or border
+  return orig_open_floating_preview(contents, syntax, opts, ...)
+end
+
